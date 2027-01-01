@@ -1,0 +1,184 @@
+/* Hallmark · v2.0.0 · theme: custom (warm-espresso-editorial, ref: Bloom's Tea layout) · genre: editorial · redesign: full · hero: Centered atmospheric full-bleed café hero · nav: overlaid hairline framed bar with centered boxed wordmark · footer: warm espresso mast · signature: double-ruled top bar & hairline-flanked serif section headings */
+/* critique: The previous design used generic rounded-full pills, puffy drop-shadow cards, transition-all, and a flat white sticky bar detached from the hero. This redesign adopts the reference's crisp architectural hairline framing, centered serif wordmark box, italic serif hero & ruled section dividers, and sharp warm-cream product frames in a cohesive espresso-brown café palette. */
+@import "tailwindcss";
+
+:root {
+  --background: #fcfaf7;
+  --foreground: #2c1d11;
+  --surface: #fefcf9;
+  --surface-tint: #f4eee6;
+  --surface-muted: #ebe3d8;
+  --hairline: #c4a482;
+  --hairline-light: rgba(247, 243, 238, 0.34);
+  --hairline-light-inner: rgba(247, 243, 238, 0.14);
+  --hairline-light-strong: rgba(247, 243, 238, 0.68);
+  --hero-cta-bg: rgba(28, 18, 10, 0.22);
+  --scrim-top: rgba(28, 18, 10, 0.64);
+  --scrim-mid: rgba(34, 22, 13, 0.44);
+  --scrim-bottom: rgba(26, 16, 9, 0.62);
+  --accent-espresso-deep: #1f140c;
+  --accent-espresso: #2c1d11;
+  --accent-mocha: #5c3d24;
+  --accent-roast: #785133;
+  --accent-caramel: #9e724a;
+  --accent-latte: #c4a482;
+  --accent-sand: #d8c3ab;
+  --accent-cream: #eae0d5;
+  --accent-foam: #f7f3ee;
+  --text-muted: #6e5a49;
+  --focus-ring: #9e724a;
+  --sticker-bg: #fffaf1;
+  --sticker-ink: #8b3a2b;
+  --sticker-border: #b35a47;
+  --sticker-rule: rgba(179, 90, 71, 0.36);
+  --sticker-shadow: 0 8px 18px -6px rgba(44, 29, 17, 0.28), 0 2px 4px rgba(44, 29, 17, 0.14);
+  --tape-bg: rgba(235, 221, 194, 0.78);
+  --tape-edge: rgba(196, 164, 130, 0.45);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-tint: var(--surface-tint);
+  --color-surface-muted: var(--surface-muted);
+  --color-brand-50: var(--accent-foam);
+  --color-brand-100: var(--accent-cream);
+  --color-brand-200: var(--accent-sand);
+  --color-brand-300: var(--accent-latte);
+  --color-brand-500: var(--accent-caramel);
+  --color-brand-600: var(--accent-roast);
+  --color-brand-700: var(--accent-mocha);
+  --color-brand-900: var(--accent-espresso);
+  --color-brand-950: var(--accent-espresso-deep);
+  --color-ink-muted: var(--text-muted);
+  --font-sans: var(--font-noto-sans-thai), var(--font-geist-sans), sans-serif;
+  --font-serif: var(--font-cormorant), var(--font-noto-serif-thai), Georgia, serif;
+  --font-mono: var(--font-geist-mono), monospace;
+}
+
+html,
+body {
+  overflow-x: clip;
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Editorial hero overlay scrim matching the atmospheric reference photo */
+.hero-scrim {
+  background: linear-gradient(
+    to bottom,
+    var(--scrim-top) 0%,
+    var(--scrim-mid) 48%,
+    var(--scrim-bottom) 100%
+  );
+}
+
+/* Architectural double-line top bar inspired by the reference */
+.editorial-nav-frame {
+  border-top: 1px solid var(--hairline-light);
+  border-bottom: 1px solid var(--hairline-light);
+}
+
+.editorial-logo-box {
+  border-left: 1px solid var(--hairline-light);
+  border-right: 1px solid var(--hairline-light);
+  box-shadow: inset 0 0 0 1px var(--hairline-light-inner);
+}
+
+/* Hairline-flanked italic serif section heading ("—— New Arrivals ——") */
+.ruled-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.ruled-heading::before,
+.ruled-heading::after {
+  content: "";
+  height: 1px;
+  flex: 1 1 0%;
+  max-width: 14rem;
+  background-color: var(--hairline);
+}
+
+/* Subtle ghost button inside dark hero */
+.hero-cta-ghost {
+  border: 1px solid var(--hairline-light-strong);
+  background-color: var(--hero-cta-bg);
+  color: var(--accent-foam);
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+
+.hero-cta-ghost:hover {
+  background-color: var(--accent-foam);
+  border-color: var(--accent-foam);
+  color: var(--accent-espresso);
+}
+
+/* Tactile paper sticker applied over sold-out menu items */
+.sold-out-sticker {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem 1.05rem;
+  background-color: var(--sticker-bg);
+  color: var(--sticker-ink);
+  border: 1px solid var(--sticker-border);
+  box-shadow:
+    inset 0 0 0 3px var(--sticker-bg),
+    inset 0 0 0 4px var(--sticker-rule),
+    var(--sticker-shadow);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+  transform: rotate(-7deg);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Translucent masking-tape strip holding the sticker in place */
+.sold-out-tape {
+  position: absolute;
+  top: -0.55rem;
+  left: 50%;
+  width: 2.75rem;
+  height: 0.95rem;
+  background-color: var(--tape-bg);
+  border-left: 1px solid var(--tape-edge);
+  border-right: 1px solid var(--tape-edge);
+  transform: translateX(-50%) rotate(4deg);
+}
+
+.sold-out-sticker-lg {
+  padding: 0.65rem 1.4rem;
+  font-size: 1rem;
+  transform: rotate(-6deg);
+}
+
+.sold-out-sticker-lg .sold-out-tape {
+  top: -0.65rem;
+  width: 3.25rem;
+  height: 1.1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
