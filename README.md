@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# brew-cornerroom3_3
 
-## Getting Started
+เว็บโปรเจกต์ Next.js สำหรับร้านกาแฟ Brew Corner Room
 
-First, run the development server:
+## เปิดงานบนเครื่องใหม่ (ทำครั้งแรก)
+
+ต้องมี **Git** และ **Node.js (LTS)** จากนั้นรันคำสั่ง:
 
 ```bash
+git clone https://github.com/atarn-g/brew-cornerroom3_3.git
+cd brew-cornerroom3_3
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+เปิดเบราว์เซอร์ที่ [http://localhost:3000](http://localhost:3000)
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## คำสั่งที่ใช้บ่อยเวลาย้ายเครื่อง
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **ก่อนเริ่มทำงาน (ดึงอัปเดตล่าสุด):**
+  ```bash
+  git pull
+  ```
+- **หลังแก้โค้ดเสร็จ (ส่งขึ้น GitHub):**
+  ```bash
+  git add .
+  git commit -m "อธิบายสิ่งที่แก้"
+  git push
+  ```
+- **ตั้งค่าชื่อ/อีเมลครั้งแรกบนเครื่องใหม่ (ถ้ายังไม่ได้ตั้งค่า):**
+  ```bash
+  git config user.name "atarn-g"
+  git config user.email "atarn-g@users.noreply.github.com"
+  ```
 
-## Learn More
+## Scripts
 
-To learn more about Next.js, take a look at the following resources:
+- `npm run dev` — รันโหมดพัฒนา (`http://localhost:3000`)
+- `npm run build` — build โปรเจกต์สำหรับ production
+- `npm run start` — รัน production server หลัง build
+- `npm run lint` — ตรวจสอบโค้ดด้วย ESLint
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## หมายเหตุ
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- โฟลเดอร์ `.agents/` และไฟล์ `skills-lock.json` ถูกรวมไว้ใน repo เพื่อให้ได้สกิลชุดเดียวกันทุกเครื่อง
+- โฟลเดอร์ `node_modules/` และ `.next/` ถูก ignore ไว้ตาม `.gitignore` (จะได้กลับมาเองเมื่อรัน `npm install` และ `npm run dev`)
+- หากอนาคตมีการเพิ่มไฟล์ `.env*` จะไม่ถูกส่งขึ้น GitHub ต้องคัดลอกไปใส่เครื่องใหม่เอง
